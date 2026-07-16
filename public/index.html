@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FriendCall</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Beitritts-Bildschirm -->
+  <div id="join-screen" class="screen">
+    <div class="join-box">
+      <h1>FriendCall</h1>
+      <p class="subtitle">Chat, Anruf & Bildschirmfreigabe mit Freunden</p>
+      <input id="name-input" type="text" placeholder="Dein Name" />
+      <input id="room-input" type="text" placeholder="Raumname (frei wählbar)" />
+      <button id="join-btn">Raum beitreten</button>
+    </div>
+  </div>
+
+  <!-- Haupt-App -->
+  <div id="app-screen" class="screen hidden">
+    <header class="topbar">
+      <span id="room-label"></span>
+      <div class="controls">
+        <button id="toggle-mic" title="Mikrofon">🎙️</button>
+        <button id="toggle-cam" title="Kamera">📷</button>
+        <button id="toggle-screen" title="Bildschirm teilen">🖥️</button>
+        <button id="leave-btn" class="danger" title="Verlassen">📞</button>
+      </div>
+    </header>
+
+    <main class="main-area">
+      <div id="video-grid" class="video-grid"></div>
+
+      <aside id="chat-panel" class="chat-panel">
+        <div id="chat-messages" class="chat-messages"></div>
+        <form id="chat-form" class="chat-form">
+          <input id="chat-input" type="text" placeholder="Nachricht schreiben..." autocomplete="off" />
+          <button type="submit">Senden</button>
+        </form>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
